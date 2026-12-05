@@ -17,62 +17,62 @@ if (window.location.pathname.endsWith("/contact-us.html")) {
     }
 
     contact_form.addEventListener("submit", function (event) {
-    event.preventDefault();
+        event.preventDefault();
 
-    // 1. Remove any previous error or success messages before re-checking
-    var old_messages = contact_form.querySelectorAll(".form-error-msg, .form-success-msg");
-    old_messages.forEach(function (msg) {
-        msg.remove();
-    });
+        // 1. Remove any previous error or success messages before re-checking
+        var old_messages = contact_form.querySelectorAll(".form-error-msg, .form-success-msg");
+        old_messages.forEach(function (msg) {
+            msg.remove();
+        });
 
-    var hasError = false; // Track if any field fails validation
-    var firstInvalidInput = null;
+        var hasError = false; // Track if any field fails validation
+        var firstInvalidInput = null;
 
-    // 2. Check ALL inputs and textareas without returning early
-    for (var i = 0; i < inputs.length; i++) {
-        if (inputs[i].value.trim() === "") {
-            show_error(inputs[i], "هذا الحقل مطلوب.");
-            if (!firstInvalidInput) firstInvalidInput = inputs[i];
+        // 2. Check ALL inputs and textareas without returning early
+        for (var i = 0; i < inputs.length; i++) {
+            if (inputs[i].value.trim() === "") {
+                show_error(inputs[i], "هذا الحقل مطلوب.");
+                if (!firstInvalidInput) firstInvalidInput = inputs[i];
+                hasError = true;
+            }
+        }
+
+        // Validate email only if it is not empty
+        var emailInput = contact_form.querySelector("input[type='email']");
+        var emailValue = emailInput.value.trim();
+        if (emailValue !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+            show_error(emailInput, "الرجاء إدخال بريد إلكتروني صالح.");
+            if (!firstInvalidInput) firstInvalidInput = emailInput;
             hasError = true;
         }
-    }
 
-    // Validate email only if it is not empty
-    var emailInput = contact_form.querySelector("input[type='email']");
-    var emailValue = emailInput.value.trim();
-    if (emailValue !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
-        show_error(emailInput, "الرجاء إدخال بريد إلكتروني صالح.");
-        if (!firstInvalidInput) firstInvalidInput = emailInput;
-        hasError = true;
-    }
+        // Validate phone only if it is not empty
+        var phoneInput = contact_form.querySelector("input[type='tel']");
+        var phoneValue = phoneInput.value.trim();
+        if (phoneValue !== "" && !/^\d{10}$/.test(phoneValue)) {
+            show_error(phoneInput, "الرجاء إدخال رقم هاتف صالح (10 أرقام).");
+            if (!firstInvalidInput) firstInvalidInput = phoneInput;
+            hasError = true;
+        }
 
-    // Validate phone only if it is not empty
-    var phoneInput = contact_form.querySelector("input[type='tel']");
-    var phoneValue = phoneInput.value.trim();
-    if (phoneValue !== "" && !/^\d{10}$/.test(phoneValue)) {
-        show_error(phoneInput, "الرجاء إدخال رقم هاتف صالح (10 أرقام).");
-        if (!firstInvalidInput) firstInvalidInput = phoneInput;
-        hasError = true;
-    }
+        // 3. Stop submission if any errors were found
+        if (hasError) {
+            if (firstInvalidInput) firstInvalidInput.focus();
+            return;
+        }
 
-    // 3. Stop submission if any errors were found
-    if (hasError) {
-        if (firstInvalidInput) firstInvalidInput.focus();
-        return;
-    }
-
-    // 4. If everything is valid, show the green success message
-    var success_msg = document.createElement("p");
-    success_msg.className = "form-success-msg";
-    success_msg.style.marginTop = "7px";
-    success_msg.style.padding = "7px 10px";
-    success_msg.style.fontWeight = "bold";
-    success_msg.style.textAlign = "center";
-    success_msg.style.color = "green";
-    success_msg.textContent = "تم إرسال بنجاح.";
-    contact_form.appendChild(success_msg);
-    contact_form.reset();
-});
+        // 4. If everything is valid, show the green success message
+        var success_msg = document.createElement("p");
+        success_msg.className = "form-success-msg";
+        success_msg.style.marginTop = "7px";
+        success_msg.style.padding = "7px 10px";
+        success_msg.style.fontWeight = "bold";
+        success_msg.style.textAlign = "center";
+        success_msg.style.color = "green";
+        success_msg.textContent = "تم إرسال بنجاح.";
+        contact_form.appendChild(success_msg);
+        contact_form.reset();
+    });
 }
 
 
@@ -177,57 +177,69 @@ if (window.location.pathname.endsWith("/admin.html")) {
     });
 }
 
-//Admin Add-campaign
+// Admin Add-campaign
 if (window.location.pathname.endsWith("/add-campaign.html")) {
-    var add_campaign_form = document.querySelector(".campaign-form"); // Select the add campaign form element
-    var inputs = add_campaign_form.querySelectorAll("input, select, textarea"); // Select all input, select, and textarea elements within the add campaign form
+    var add_campaign_form = document.querySelector(".campaign-form");
+    var inputs = add_campaign_form.querySelectorAll("input, select, textarea");
 
-     var message = document.createElement("p"); // Create a new paragraph element to display messages
-    // style the message element
-    message.style.marginTop = "7px";
-    message.style.padding = "7px 10px";
-    message.style.fontWeight = "bold";
-    message.style.textAlign = "center";
-
-    // Function to show an error message
-    function show_error(input , message_text) {
-        message.style.color = "red";
-        message.textContent = message_text;
-        input.parentNode.appendChild(message);
-        input.focus();
+    // Create a separate <p> for each error
+    function show_error(input, message_text) {
+        var error_msg = document.createElement("p");
+        error_msg.className = "form-error-msg";
+        error_msg.style.marginTop = "7px";
+        error_msg.style.padding = "7px 10px";
+        error_msg.style.fontWeight = "bold";
+        error_msg.style.textAlign = "center";
+        error_msg.style.color = "red";
+        error_msg.textContent = message_text;
+        input.parentNode.appendChild(error_msg);
     }
 
-    // An event listener to the contact form for the submit event
     add_campaign_form.addEventListener("submit", function (event) {
-    event.preventDefault(); // Prevent the default form submission behavior
+        event.preventDefault();
 
-    // Check if any input or textarea is empty
-    for (var i = 0; i < inputs.length; i++) {
-    var field = inputs[i];
+        // 1. Remove previous error or success messages
+        var old_messages = add_campaign_form.querySelectorAll(".form-error-msg, .form-success-msg");
+        old_messages.forEach(function (msg) {
+            msg.remove();
+        });
 
-    // Check if the field is empty or if the number field is less than or equal to zero
-    if (field.value.trim() === "") {
-        show_error(field, "هذا الحقل مطلوب.");
-        if (!firstInvalidInput) firstInvalidInput = field;
-        hasError = true;
-    } else if (field.type === "number" && Number(field.value) <= 0) {
-        show_error(field, "يرجى إدخال مبلغ صحيح أكبر من صفر.");
-        if (!firstInvalidInput) firstInvalidInput = field;
-        hasError = true;
+        // 2. Declare tracking variables
+        var hasError = false;
+        var firstInvalidInput = null;
+
+        // 3. Check all inputs, selects, and textareas
+        for (var i = 0; i < inputs.length; i++) {
+            var field = inputs[i];
+
+            if (field.value.trim() === "") {
+                show_error(field, "هذا الحقل مطلوب.");
+                if (!firstInvalidInput) firstInvalidInput = field;
+                hasError = true;
+            } else if (field.type === "number" && Number(field.value) <= 0) {
+                show_error(field, "يرجى إدخال مبلغ صحيح أكبر من صفر.");
+                if (!firstInvalidInput) firstInvalidInput = field;
+                hasError = true;
+            }
         }
-    }
 
-    // If there are any errors, focus on the first invalid input and stop the form submission
-    if (hasError) {
-        if (firstInvalidInput) firstInvalidInput.focus();
-        return;
-    }
+        // 4. Stop submission if any errors were found
+        if (hasError) {
+            if (firstInvalidInput) firstInvalidInput.focus();
+            return;
+        }
 
-    // If all inputs and textareas are filled, display a success message
-    message.style.color = "green";
-    message.textContent = "تم إضافة الحملة بنجاح.";
-    add_campaign_form.appendChild(message);
-    add_campaign_form.reset();
+        // 5. Display success message
+        var success_msg = document.createElement("p");
+        success_msg.className = "form-success-msg";
+        success_msg.style.marginTop = "7px";
+        success_msg.style.padding = "7px 10px";
+        success_msg.style.fontWeight = "bold";
+        success_msg.style.textAlign = "center";
+        success_msg.style.color = "green";
+        success_msg.textContent = "تم إضافة الحملة بنجاح.";
+        add_campaign_form.appendChild(success_msg);
+        add_campaign_form.reset();
     });
 }
 
@@ -276,56 +288,68 @@ if (window.location.pathname.endsWith("/my-campaigns.html")) {
     });
 }
 
-// 10: User Add-campaign
+// User Add-campaign
 if (window.location.pathname.endsWith("/user-add-campaign.html")) {
-    var user_add_campaign_form = document.querySelector(".campaign-form"); // Select the user add campaign form element
-    var inputs = user_add_campaign_form.querySelectorAll("input,select,textarea"); // Select all required input, select, and textarea elements within the user add campaign form
+    var user_add_campaign_form = document.querySelector(".campaign-form");
+    var inputs = user_add_campaign_form.querySelectorAll("input, select, textarea");
 
-    // Create a new paragraph element to display messages
-    var message = document.createElement("p");
-    message.style.marginTop = "7px";
-    message.style.padding = "7px 10px";
-    message.style.fontWeight = "bold";
-    message.style.textAlign = "center";
-
-    // Function to show an error message
+    // Create a separate <p> for each error
     function show_error(input, message_text) {
-        message.style.color = "red";
-        message.textContent = message_text;
-        input.parentNode.appendChild(message);
-        input.focus();
+        var error_msg = document.createElement("p");
+        error_msg.className = "form-error-msg";
+        error_msg.style.marginTop = "7px";
+        error_msg.style.padding = "7px 10px";
+        error_msg.style.fontWeight = "bold";
+        error_msg.style.textAlign = "center";
+        error_msg.style.color = "red";
+        error_msg.textContent = message_text;
+        input.parentNode.appendChild(error_msg);
     }
 
-    // An event listener to the user add campaign form for the submit event
     user_add_campaign_form.addEventListener("submit", function (event) {
-        event.preventDefault(); // Prevent the default form submission behavior
+        event.preventDefault();
 
-        // Check if any input or textarea is empty
+        // 1. Remove previous error or success messages
+        var old_messages = user_add_campaign_form.querySelectorAll(".form-error-msg, .form-success-msg");
+        old_messages.forEach(function (msg) {
+            msg.remove();
+        });
+
+        // 2. Declare tracking variables
+        var hasError = false;
+        var firstInvalidInput = null;
+
+        // 3. Check all inputs, selects, and textareas
         for (var i = 0; i < inputs.length; i++) {
-        var field = inputs[i];
+            var field = inputs[i];
 
-        // Check if the field is empty or if the number field is less than or equal to zero
-        if (field.value.trim() === "") {
-            show_error(field, "هذا الحقل مطلوب.");
-            if (!firstInvalidInput) firstInvalidInput = field;
-            hasError = true;
-        } else if (field.type === "number" && Number(field.value) <= 0) {
-            show_error(field, "يرجى إدخال مبلغ صحيح أكبر من صفر.");
-            if (!firstInvalidInput) firstInvalidInput = field;
-            hasError = true;
+            if (field.value.trim() === "") {
+                show_error(field, "هذا الحقل مطلوب.");
+                if (!firstInvalidInput) firstInvalidInput = field;
+                hasError = true;
+            } else if (field.type === "number" && Number(field.value) <= 0) {
+                show_error(field, "يرجى إدخال مبلغ صحيح أكبر من صفر.");
+                if (!firstInvalidInput) firstInvalidInput = field;
+                hasError = true;
             }
         }
 
-        // If there are any errors, focus on the first invalid input and stop the form submission
+        // 4. Stop submission if any errors were found
         if (hasError) {
             if (firstInvalidInput) firstInvalidInput.focus();
             return;
         }
 
-        // If all required inputs, selects, and textareas are filled and valid, display a success message
-        message.style.color = "green";
-        message.textContent = "تم إضافة الحملة بنجاح.";
-        user_add_campaign_form.appendChild(message);
+        // 5. Display success message
+        var success_msg = document.createElement("p");
+        success_msg.className = "form-success-msg";
+        success_msg.style.marginTop = "7px";
+        success_msg.style.padding = "7px 10px";
+        success_msg.style.fontWeight = "bold";
+        success_msg.style.textAlign = "center";
+        success_msg.style.color = "green";
+        success_msg.textContent = "تم إضافة الحملة بنجاح.";
+        user_add_campaign_form.appendChild(success_msg);
         user_add_campaign_form.reset();
     });
 }
