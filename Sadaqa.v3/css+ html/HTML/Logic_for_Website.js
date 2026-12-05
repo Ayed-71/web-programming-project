@@ -1,4 +1,4 @@
-// 6: Contact us
+// Contact us
 if (window.location.pathname.endsWith("/contact-us.html")) {
     var contact_form = document.querySelector(".contact-form"); // Select the contact form element
     var inputs = contact_form.querySelectorAll("input, textarea"); // Select all input and textarea elements within the contact form
@@ -54,7 +54,7 @@ if (window.location.pathname.endsWith("/contact-us.html")) {
 }
 
 
-// 7: Admin
+// Admin
 if (window.location.pathname.endsWith("/admin.html")) {
     // Select the elements for active, request list, and inactive requests
     var active_requests = document.getElementById("activeRequests");
@@ -155,7 +155,7 @@ if (window.location.pathname.endsWith("/admin.html")) {
     });
 }
 
-//8: Admin Add-campaign
+//Admin Add-campaign
 if (window.location.pathname.endsWith("/add-campaign.html")) {
     var add_campaign_form = document.querySelector(".campaign-form"); // Select the add campaign form element
     var inputs = add_campaign_form.querySelectorAll("input, select, textarea"); // Select all input, select, and textarea elements within the add campaign form
@@ -201,7 +201,7 @@ if (window.location.pathname.endsWith("/add-campaign.html")) {
     });
 }
 
-// 9: My-campaigns
+// My-campaigns
 if (window.location.pathname.endsWith("/my-campaigns.html")) {
     // Select the three buttons by ID
     var active_btn = document.getElementById("activeBtn");
@@ -309,7 +309,7 @@ function setAmount(amount) {
     }
 }
 
-// 11: campaign-details
+// campaign-details
 if (window.location.pathname.endsWith("/campaign-details.html")) {
 
     // Create a new paragraph element to display messages
@@ -361,8 +361,11 @@ if (window.location.pathname.endsWith("/campaign-details.html")) {
 
 // تفاعلات صفحات التبرع والحساب
 ;(() => {
-    const pages = ["login.html", "signup.html", "homepage.html",
-        "cart.html", "profile.html", "checkout.html"];
+    const pages = [
+    "login.html", "signup.html", "homepage.html",
+    "cart.html", "profile.html", "checkout.html",
+    "contact-us.html", "admin.html", "add-campaign.html",
+    "my-campaigns.html", "user-add-campaign.html", "campaign-details.html"];
     const page = window.location.pathname.split("/").pop();
     if (!pages.includes(page)) return;
 
