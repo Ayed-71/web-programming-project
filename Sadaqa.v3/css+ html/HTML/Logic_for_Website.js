@@ -1,7 +1,7 @@
 // Contact us
-if (window.location.pathname.endsWith("/contact-us.html")) {
+if (window.location.pathname.endsWith("/contact-us.php")) {
     var contact_form = document.querySelector(".contact-form");
-    var inputs = contact_form.querySelectorAll("input, textarea");
+    var inputs = contact_form.querySelectorAll("input:not([type=hidden]), textarea");
 
     // Function to show an error message under a specific field
     function show_error(input, message_text) {
@@ -17,8 +17,6 @@ if (window.location.pathname.endsWith("/contact-us.html")) {
     }
 
     contact_form.addEventListener("submit", function (event) {
-        event.preventDefault();
-
         // 1. Remove any previous error or success messages before re-checking
         var old_messages = contact_form.querySelectorAll(".form-error-msg, .form-success-msg");
         old_messages.forEach(function (msg) {
@@ -57,130 +55,30 @@ if (window.location.pathname.endsWith("/contact-us.html")) {
 
         // 3. Stop submission if any errors were found
         if (hasError) {
+            event.preventDefault(); // Only stop the form when there are errors
             if (firstInvalidInput) firstInvalidInput.focus();
-            return;
         }
 
-        // 4. If everything is valid, show the green success message
-        var success_msg = document.createElement("p");
-        success_msg.className = "form-success-msg";
-        success_msg.style.marginTop = "7px";
-        success_msg.style.padding = "7px 10px";
-        success_msg.style.fontWeight = "bold";
-        success_msg.style.textAlign = "center";
-        success_msg.style.color = "green";
-        success_msg.textContent = "تم إرسال بنجاح.";
-        contact_form.appendChild(success_msg);
-        contact_form.reset();
     });
 }
 
 
-// Admin
-if (window.location.pathname.endsWith("/admin.html")) {
-    // Select the elements for active, request list, and inactive requests
-    var active_requests = document.getElementById("activeRequests");
-    var pending_requests = document.getElementById("pendingRequests");
-    var inactive_requests = document.getElementById("inactiveRequests");
-
-    // Count the number of active, pending, and inactive requests
-    function number_of_requests() {
-        var active_count = active_requests.querySelectorAll(".admin-campaign-item").length;
-        var pending_count = pending_requests.querySelectorAll(".admin-campaign-item").length;
-        var inactive_count = inactive_requests.querySelectorAll(".admin-campaign-item").length;
-    }
-
-    number_of_requests(); // Call the function to count the requests
-
-    // Function to update the button in the request item based on the target state
-    update_card_button = function (request_item, target_state) {
-        var action = request_item.querySelector(".admin-request-actions");// Select the actions section (approve/reject or activate/deactivate) within the request item
-        action.innerHTML = ""; // Clear old button(s)
-
-        var new_btn = document.createElement("button");// Create a new button element
-        new_btn.type = "button";// Set the button type to "button"
-
-        // Determine the target state based on the current status
-        if (target_state === "active") {
-            new_btn.className = "deactivate-btn";// Set the button class to "deactivate-btn"
-            new_btn.textContent = "إلغاء نشاط الحملة"; // Set the button text to "Deactivate Campaign"
-            // Add an event listener to the button to move the request item to the inactive requests section when clicked
-            new_btn.addEventListener("click", function () {
-                inactive_requests.appendChild(request_item);// Move the request item to the inactive requests section
-                update_card_button(request_item, "inactive");// Update the button to show "Activate" instead of "Deactivate"
-                number_of_requests();// Update the request counts
-            });
-        } else if (target_state === "inactive") {
-            new_btn.className = "activate-btn";// Set the button class to "activate-btn"
-            new_btn.textContent = "تنشيط الحملة";// Set the button text to "Activate Campaign"
-            // Add an event listener to the button to move the request item to the active requests section when clicked
-            new_btn.addEventListener("click", function () {
-                active_requests.appendChild(request_item);// Move the request item to the active requests section
-                update_card_button(request_item, "active");// Update the button to show "Deactivate" instead of "Activate"
-                number_of_requests();// Update the request counts
-            });
-        }
-        // Append the new button to the actions section of the request item
-        action.appendChild(new_btn);
-    }
-
-    // Select all approve and reject buttons
-    var approve_buttons = document.querySelectorAll(".approve-btn");
-    var reject_buttons = document.querySelectorAll(".reject-btn");
-
-    // Event listener to the approve buttons
-    approve_buttons.forEach(function (button) {
-        button.addEventListener("click", function () {
-            var request_item = button.closest(".admin-campaign-item"); // Get the closest parent element with the class "admin-campaign-item"
-            var action = request_item.querySelector(".admin-request-actions"); // Select the actions section (approve/reject) within the request item
-            update_card_button(request_item, "active"); // Update the button to show "Activate" instead of "approve/reject"
-            active_requests.appendChild(request_item); // Move the request item to the active requests section
-            number_of_requests(); // Update the request counts
-        });
-    });
-
-    // Event listener to the reject buttons
-    reject_buttons.forEach(function (button) {
-        button.addEventListener("click", function () {
-            var request_item = button.closest(".admin-campaign-item"); // Get the closest parent element with the class "admin-campaign-item"
-            var action = request_item.querySelector(".admin-request-actions"); // Select the actions section (approve/reject) within the request item
-            update_card_button(request_item, "inactive"); // Update the button to show "Deactivate" instead of "approve/reject"
-            inactive_requests.appendChild(request_item); // Move the request item to the inactive requests section
-            number_of_requests(); // Update the request counts
-        });
-    });
-
-    // Select all activate and deactivate buttons
-    var activate_buttons = document.querySelectorAll(".activate-btn");
-    var deactivate_buttons = document.querySelectorAll(".deactivate-btn");
-
-    // Event listener to the activate buttons
-    activate_buttons.forEach(function (button) {
-        button.addEventListener("click", function () {
-            var request_item = button.closest(".admin-campaign-item"); // Get the closest parent element with the class "admin-campaign-item"
-            var action = request_item.querySelector(".admin-request-actions"); // Select the actions section (activate/deactivate) within the request item
-            active_requests.appendChild(request_item); // Move the request item to the inactive requests section
-            update_card_button(request_item, "active"); // Update the button to show "Deactivate" instead of "Activate"
-            number_of_requests(); // Update the request counts
-        });
-    });
-
-    // Event listener to the deactivate buttons
-    deactivate_buttons.forEach(function (button) {
-        button.addEventListener("click", function () {
-            var request_item = button.closest(".admin-campaign-item"); // Get the closest parent element with the class "admin-campaign-item"
-            var action = request_item.querySelector(".admin-request-actions"); // Select the actions section (activate/deactivate) within the request item
-            inactive_requests.appendChild(request_item); // Move the request item to the active requests section
-            update_card_button(request_item, "inactive"); // Update the button to show "Activate" instead of "Deactivate"
-            number_of_requests(); // Update the request counts
+// Admin: filter campaigns by name while typing
+if (window.location.pathname.endsWith("/admin.php")) {
+    var admin_search = document.querySelector(".search-box .search-input");
+    admin_search.addEventListener("input", function () {
+        var query = admin_search.value.trim();
+        document.querySelectorAll(".admin-campaign-item").forEach(function (item) {
+            var found = item.querySelector(".admin-campaign-name").textContent.includes(query);
+            item.style.display = found ? "" : "none";
         });
     });
 }
 
 // Admin Add-campaign
-if (window.location.pathname.endsWith("/add-campaign.html")) {
+if (window.location.pathname.endsWith("/add-campaign.php")) {
     var add_campaign_form = document.querySelector(".campaign-form");
-    var inputs = add_campaign_form.querySelectorAll("input, select, textarea");
+    var inputs = add_campaign_form.querySelectorAll("input[required], select[required], textarea[required]");
 
     // Create a separate <p> for each error
     function show_error(input, message_text) {
@@ -196,8 +94,6 @@ if (window.location.pathname.endsWith("/add-campaign.html")) {
     }
 
     add_campaign_form.addEventListener("submit", function (event) {
-        event.preventDefault();
-
         // 1. Remove previous error or success messages
         var old_messages = add_campaign_form.querySelectorAll(".form-error-msg, .form-success-msg");
         old_messages.forEach(function (msg) {
@@ -225,26 +121,15 @@ if (window.location.pathname.endsWith("/add-campaign.html")) {
 
         // 4. Stop submission if any errors were found
         if (hasError) {
+            event.preventDefault(); // Only stop the form when there are errors
             if (firstInvalidInput) firstInvalidInput.focus();
-            return;
         }
 
-        // 5. Display success message
-        var success_msg = document.createElement("p");
-        success_msg.className = "form-success-msg";
-        success_msg.style.marginTop = "7px";
-        success_msg.style.padding = "7px 10px";
-        success_msg.style.fontWeight = "bold";
-        success_msg.style.textAlign = "center";
-        success_msg.style.color = "green";
-        success_msg.textContent = "تم إضافة الحملة بنجاح.";
-        add_campaign_form.appendChild(success_msg);
-        add_campaign_form.reset();
     });
 }
 
 // My-campaigns
-if (window.location.pathname.endsWith("/my-campaigns.html")) {
+if (window.location.pathname.endsWith("/my-campaigns.php")) {
     // Select the three buttons by ID
     var active_btn = document.getElementById("activeBtn");
     var pending_btn = document.getElementById("pendingBtn");
@@ -289,9 +174,9 @@ if (window.location.pathname.endsWith("/my-campaigns.html")) {
 }
 
 // User Add-campaign
-if (window.location.pathname.endsWith("/user-add-campaign.html")) {
+if (window.location.pathname.endsWith("/user-add-campaign.php")) {
     var user_add_campaign_form = document.querySelector(".campaign-form");
-    var inputs = user_add_campaign_form.querySelectorAll("input, select, textarea");
+    var inputs = user_add_campaign_form.querySelectorAll("input[required], select[required], textarea[required]");
 
     // Create a separate <p> for each error
     function show_error(input, message_text) {
@@ -307,8 +192,6 @@ if (window.location.pathname.endsWith("/user-add-campaign.html")) {
     }
 
     user_add_campaign_form.addEventListener("submit", function (event) {
-        event.preventDefault();
-
         // 1. Remove previous error or success messages
         var old_messages = user_add_campaign_form.querySelectorAll(".form-error-msg, .form-success-msg");
         old_messages.forEach(function (msg) {
@@ -336,21 +219,10 @@ if (window.location.pathname.endsWith("/user-add-campaign.html")) {
 
         // 4. Stop submission if any errors were found
         if (hasError) {
+            event.preventDefault(); // Only stop the form when there are errors
             if (firstInvalidInput) firstInvalidInput.focus();
-            return;
         }
 
-        // 5. Display success message
-        var success_msg = document.createElement("p");
-        success_msg.className = "form-success-msg";
-        success_msg.style.marginTop = "7px";
-        success_msg.style.padding = "7px 10px";
-        success_msg.style.fontWeight = "bold";
-        success_msg.style.textAlign = "center";
-        success_msg.style.color = "green";
-        success_msg.textContent = "تم إضافة الحملة بنجاح.";
-        user_add_campaign_form.appendChild(success_msg);
-        user_add_campaign_form.reset();
     });
 }
 
@@ -369,7 +241,7 @@ function setAmount(amount) {
 }
 
 // campaign-details
-if (window.location.pathname.endsWith("/campaign-details.html")) {
+if (window.location.pathname.endsWith("/campaign-details.php")) {
 
     // Create a new paragraph element to display messages
     var message = document.createElement("p");
@@ -415,29 +287,70 @@ if (window.location.pathname.endsWith("/campaign-details.html")) {
         amountInput.value = amountValue.toFixed(2); // Format the valid amount to two decimal places
         return amountValue; // Return the validated donation amount
     }
+
+    // Save the donation in the cart (the database is updated at checkout)
+    function addToCart() {
+        var amount = validateAmount();
+        var box = document.querySelector(".donation-action-box");
+        if (amount === null) return false;
+
+        var amountInput = document.getElementById("donationAmount");
+        var id = box.dataset.campaignId;
+        var cents = Math.round(amount * 100);
+        var cart;
+        try {
+            cart = JSON.parse(localStorage.getItem("sadaqa.cart")) || [];
+        } catch (error) {
+            cart = [];
+        }
+
+        var inCart = cart.filter(function (row) { return row.id === id; })
+            .reduce(function (total, row) { return total + row.cents * row.quantity; }, 0);
+
+        if (cents < 100) {
+            show_error(amountInput, "أقل مبلغ للتبرع ريال واحد.");
+            return false;
+        }
+        if (inCart + cents > window.SADAQA_CAMPAIGNS[id].remaining) {
+            show_error(amountInput, "المبلغ (مع ما في السلة) أكبر من المتبقي للحملة.");
+            return false;
+        }
+
+        var same = cart.find(function (row) { return row.id === id && row.cents === cents; });
+        if (same) same.quantity++;
+        else cart.push({ id: id, cents: cents, quantity: 1 });
+        localStorage.setItem("sadaqa.cart", JSON.stringify(cart));
+        window.dispatchEvent(new Event("pageshow")); // refresh the cart counter
+        return true;
+    }
+
+    var add_button = document.querySelector(".add-to-cart-btn");
+    if (add_button) {
+        add_button.addEventListener("click", function () {
+            if (addToCart()) document.getElementById("cartStatus").textContent = "تمت الإضافة إلى السلة.";
+        });
+        document.querySelector(".donate-now-btn").addEventListener("click", function (event) {
+            if (!addToCart()) event.preventDefault();
+        });
+    }
 }
 
 
 // تفاعلات صفحات التبرع والحساب
 ;(() => {
     const pages = [
-    "login.html", "signup.html", "homepage.html",
-    "cart.html", "profile.html", "checkout.html",
-    "contact-us.html", "admin.html", "add-campaign.html",
-    "my-campaigns.html", "user-add-campaign.html", "campaign-details.html"];
+    "login.php", "signup.php", "homepage.php",
+    "cart.php", "profile.php", "checkout.php",
+    "contact-us.php", "admin.php", "add-campaign.php",
+    "my-campaigns.php", "user-add-campaign.php", "campaign-details.php"];
     const page = window.location.pathname.split("/").pop();
     if (!pages.includes(page)) return;
 
-    // بيانات الحملات
-    const campaigns = {
-        mosque: { name: "حملة بناء مسجد الغفران", category: "ترميم مساجد", image: "mosque.png" },
-        "school-water": { name: "توفير برادات ماء للمدارس", category: "سقيا ماء", image: "water.png" },
-        "ramadan-food": { name: "سلة رمضان الغذائية", category: "توفير الطعام للمساكين", image: "food.png" }
-    };
+    // بيانات الحملات (تأتي من قاعدة البيانات)
+    const campaigns = window.SADAQA_CAMPAIGNS || {};
 
     // مفاتيح التخزين وتنسيق المبالغ
     const cartKey = "sadaqa.cart";
-    const profileKey = "sadaqa.profile";
     const money = new Intl.NumberFormat("en-SA", { maximumFractionDigits: 2 });
 
     // قراءة البيانات المحفوظة
@@ -459,7 +372,7 @@ if (window.location.pathname.endsWith("/campaign-details.html")) {
     // البحث الفوري
     function setupCampaignSearch() {
         const input = document.querySelector(".search-input");
-        if (!input) return;
+        if (!input || page === "admin.php") return;
 
         input.setAttribute("aria-label", "ابحث عن حملة");
         input.autocomplete = "off";
@@ -511,7 +424,7 @@ if (window.location.pathname.endsWith("/campaign-details.html")) {
 
             for (const [id, campaign] of matches) {
                 const link = document.createElement("a");
-                link.href = `homepage.html#${id}`;
+                link.href = `homepage.php#campaign-${id}`;
                 link.textContent = campaign.name;
                 styleSuggestion(link);
                 suggestions.append(link);
@@ -719,7 +632,7 @@ if (window.location.pathname.endsWith("/campaign-details.html")) {
             if (!row) return;
             // تعديل الكمية وحذف الحملة
             const action = button.dataset.action;
-            if (action === "remove") cart = cart.filter(item => item.id !== row.id);
+            if (action === "remove") cart.splice(index, 1);
             if (action === "add") row.quantity++;
             if (action === "subtract" && row.quantity > 1) row.quantity--;
             localStorage.setItem(cartKey, JSON.stringify(cart));
@@ -730,7 +643,7 @@ if (window.location.pathname.endsWith("/campaign-details.html")) {
         });
 
         // فتح صفحة الإتمام
-        checkout.addEventListener("click", () => { location.href = "checkout.html"; });
+        checkout.addEventListener("click", () => { location.href = "checkout.php"; });
         render(readCart());
         window.addEventListener("pageshow", () => render(readCart()));
         window.addEventListener("storage", event => {
@@ -785,77 +698,6 @@ if (window.location.pathname.endsWith("/campaign-details.html")) {
         }
     }
 
-    // بصمة كلمة المرور
-    async function demoPasswordHash(password, salt) {
-        const encoder = new TextEncoder();
-        const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
-        const bits = await crypto.subtle.deriveBits({
-            name: "PBKDF2", salt: encoder.encode(salt), iterations: 600000, hash: "SHA-256"
-        }, key, 256);
-        return Array.from(new Uint8Array(bits), byte => byte.toString(16).padStart(2, "0")).join("");
-    }
-
-    // تحديث بصمة كلمة المرور
-    async function setDemoPassword(account, password) {
-        account.salt = crypto.randomUUID();
-        account.hash = await demoPasswordHash(password, account.salt);
-    }
-
-    // تعديل الملف الشخصي
-    function setupProfile() {
-        const form = document.querySelector("#profileForm");
-        if (!form) return;
-        const email = form.querySelector("#profileEmail");
-        const password = form.querySelector("#profilePassword");
-        const status = form.querySelector(".feature-status");
-        const submit = form.querySelector("button[type=submit]");
-
-        const emailToggle = form.querySelector("#edit-email");
-        const passToggle = form.querySelector("#edit-pass");
-        const display = email.parentElement.querySelector(".display-value");
-
-        // عرض بيانات الملف الشخصي
-        function refreshProfile() {
-            email.value = readData(profileKey, {}).email ?? email.defaultValue;
-            display.textContent = email.value;
-            password.value = "";
-            emailToggle.checked = false;
-            passToggle.checked = false;
-        }
-
-        refreshProfile();
-
-        // حفظ الملف الشخصي
-        form.addEventListener("submit", async event => {
-            event.preventDefault();
-            if (!emailToggle.checked && !passToggle.checked) return;
-            if (emailToggle.checked && (!email.value.trim() || !email.reportValidity())) {
-                showStatus(status, "أدخل بريدًا إلكترونيًا صالحًا.", true);
-                email.focus();
-                return;
-            }
-            if (passToggle.checked && !password.value.trim()) {
-                showStatus(status, "أدخل كلمة المرور التجريبية الجديدة.", true);
-                password.focus();
-                return;
-            }
-
-            submit.disabled = true;
-            try {
-                const account = readData(profileKey, { email: email.defaultValue });
-                if (emailToggle.checked) account.email = email.value.trim().toLowerCase();
-                if (passToggle.checked) await setDemoPassword(account, password.value);
-                localStorage.setItem(profileKey, JSON.stringify(account));
-                refreshProfile();
-                showStatus(status, "تم حفظ تغييرات الملف الشخصي في هذا المتصفح.");
-            } catch {
-                showStatus(status, "تعذّر حفظ التغييرات. شغّل الموقع على localhost.", true);
-            } finally {
-                submit.disabled = false;
-            }
-        });
-    }
-
     // إتمام التبرع التجريبي
     function setupCheckout() {
         const form = document.querySelector("#checkoutForm");
@@ -870,7 +712,9 @@ if (window.location.pathname.endsWith("/campaign-details.html")) {
         const amount = document.querySelector("#checkoutTotal");
         const status = document.querySelector("#checkoutStatus");
         const submit = form.querySelector("button[type=submit]");
-        const sample = { cardholder: "TEST USER", cardNumber: "4242424242424242", expiry: "12/30", code: "123" };
+
+        // تفريغ السلة بعد نجاح التبرع
+        if (document.body.dataset.donationDone) localStorage.removeItem(cartKey);
 
         // عرض إجمالي التبرع
         function renderTotal() {
@@ -880,29 +724,16 @@ if (window.location.pathname.endsWith("/campaign-details.html")) {
             return summary;
         }
 
-        if (!renderTotal().quantity) showStatus(status, "السلة فارغة. أضف تبرعًا أولًا.");
+        if (!renderTotal().quantity && !document.body.dataset.donationDone) showStatus(status, "السلة فارغة. أضف تبرعًا أولًا.");
 
+        // إرسال السلة مع النموذج، والتحقق يتم في PHP
         form.addEventListener("submit", event => {
-            event.preventDefault();
             if (!renderTotal().quantity) {
+                event.preventDefault();
                 showStatus(status, "السلة فارغة. أضف تبرعًا أولًا.", true);
                 return;
             }
-            // التحقق من بيانات الاختبار
-            const valid = Object.entries(sample).every(([name, expected]) => {
-                const entered = form.elements[name].value.trim();
-                if (name === "cardNumber") return entered.replace(/\s/g, "") === expected;
-                return entered.toUpperCase() === expected;
-            });
-            if (!valid) {
-                showStatus(status, "اكتب بيانات الاختبار الموضّحة في الحقول لإتمام المحاكاة.", true);
-                return;
-            }
-            // تفريغ السلة
-            localStorage.removeItem(cartKey);
-            renderTotal();
-            form.reset();
-            showStatus(status, "تمت محاكاة التبرع بنجاح.");
+            form.elements.cart.value = JSON.stringify(readCart());
         });
 
         window.addEventListener("pageshow", renderTotal);
@@ -913,7 +744,6 @@ if (window.location.pathname.endsWith("/campaign-details.html")) {
 
     // تشغيل الوظائف
     setupPasswordButtons();
-    setupProfile();
     setupCampaignSearch();
     setupCampaignFilter();
     setupCart();
