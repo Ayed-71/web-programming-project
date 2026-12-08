@@ -342,7 +342,7 @@ if (window.location.pathname.endsWith("/campaign-details.php")) {
     "login.php", "signup.php", "homepage.php",
     "cart.php", "profile.php", "checkout.php",
     "contact-us.php", "admin.php", "add-campaign.php",
-    "my-campaigns.php", "user-add-campaign.php", "campaign-details.php"];
+    "my-campaigns.php", "user-add-campaign.php", "campaign-details.php", "rank.php"];
     const page = window.location.pathname.split("/").pop();
     if (!pages.includes(page)) return;
 
