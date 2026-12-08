@@ -1766,3 +1766,317 @@ a img {
     max-width: 100%;
   }
 }
+
+/* =========================================
+ *   Rank Page
+ *   ========================================= */
+.rank-page-body {
+  min-height: 100vh;
+}
+
+.rank-main-content {
+  padding-top: 30px;
+  padding-bottom: 50px;
+}
+
+.rank-page-section {
+  width: 100%;
+}
+
+.rank-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.rank-header .section-title {
+  margin-bottom: 8px;
+}
+
+.rank-subtitle {
+  color: var(--text-soft);
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 720px;
+}
+
+.rank-privacy-note {
+  background: #f0f3e8;
+  color: var(--primary);
+  border: 1px solid #dce4c8;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rank-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.rank-stat-card {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
+  padding: 22px;
+  text-align: center;
+}
+
+.rank-stat-label {
+  display: block;
+  color: var(--text-soft);
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.rank-stat-value {
+  font-size: 28px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.rank-stat-value small {
+  font-size: 15px;
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+.rank-empty {
+  margin-top: 10px;
+}
+
+.rank-podium {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  align-items: flex-end;
+  margin-bottom: 30px;
+  direction: ltr;
+}
+
+.rank-podium-card {
+  flex: 1 1 0;
+  min-width: 0;
+  direction: rtl;
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-top: 5px solid var(--border-mid);
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
+  padding: 22px 18px;
+  text-align: center;
+}
+
+.rank-place-2 {
+  order: 1;
+  border-top-color: #b8c0cc;
+}
+
+.rank-place-1 {
+  order: 2;
+  border-top-color: #d4af37;
+  background: linear-gradient(180deg, #fffaf0, var(--white));
+  transform: translateY(-8px);
+}
+
+.rank-place-3 {
+  order: 3;
+  border-top-color: #c9885b;
+}
+
+.rank-medal {
+  display: inline-block;
+  min-width: 46px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f7f2ec;
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.rank-place-1 .rank-medal {
+  background: #d4af37;
+  color: var(--white);
+}
+
+.rank-place-2 .rank-medal {
+  background: #b8c0cc;
+  color: var(--white);
+}
+
+.rank-place-3 .rank-medal {
+  background: #c9885b;
+  color: var(--white);
+}
+
+.rank-donor-name {
+  font-size: 18px;
+  color: var(--primary);
+  margin-bottom: 10px;
+  word-break: break-word;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.rank-podium-amount {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--secondary);
+  margin-bottom: 6px;
+}
+
+.rank-podium-meta {
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+.rank-table-wrapper {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
+  overflow-x: auto;
+}
+
+.rank-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+}
+
+.rank-table th,
+.rank-table td {
+  padding: 16px 18px;
+  text-align: right;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 16px;
+}
+
+.rank-table th {
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 700;
+  background: #fcf9f7;
+  white-space: nowrap;
+}
+
+.rank-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.rank-table tbody tr:hover {
+  background: #fcf9f7;
+}
+
+.rank-row-top {
+  background: #fffdf7;
+}
+
+.rank-row-you {
+  background: #f0f3e8;
+}
+
+.rank-cell-position {
+  width: 110px;
+}
+
+.rank-cell-amount {
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.rank-cell-count,
+.rank-cell-date {
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.rank-badge {
+  display: inline-block;
+  min-width: 42px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: #f7f2ec;
+  color: var(--primary);
+  font-weight: 700;
+  text-align: center;
+}
+
+.rank-badge-top {
+  background: var(--secondary);
+  color: var(--white);
+}
+
+.rank-badge-1 {
+  background: #d4af37;
+  color: var(--white);
+}
+
+.rank-badge-2 {
+  background: #b8c0cc;
+  color: var(--white);
+}
+
+.rank-badge-3 {
+  background: #c9885b;
+  color: var(--white);
+}
+
+.rank-donor-label {
+  direction: ltr;
+  unicode-bidi: isolate;
+  word-break: break-word;
+}
+
+.rank-you-tag {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rank-footnote {
+  margin-top: 18px;
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+  .rank-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rank-podium {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rank-podium-card {
+    transform: none;
+  }
+
+  .rank-place-1,
+  .rank-place-2,
+  .rank-place-3 {
+    order: initial;
+  }
+
+  .rank-stat-value {
+    font-size: 24px;
+  }
+}
