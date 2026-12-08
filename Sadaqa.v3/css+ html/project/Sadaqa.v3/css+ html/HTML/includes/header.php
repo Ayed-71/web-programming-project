@@ -7,6 +7,7 @@
       <nav class="nav-links">
         <a href="homepage.php" class="<?= $active === 'home' ? 'active' : '' ?>">الصفحة الرئيسية</a>
         <a href="my-campaigns.php" class="<?= $active === 'mine' ? 'active' : '' ?>">حملاتك</a>
+        <a href="rank.php" class="<?= $active === 'rank' ? 'active' : '' ?>">ترتيب المتبرعين</a>
         <a href="contact-us.php" class="<?= $active === 'contact' ? 'active' : '' ?>">تواصل معنا</a>
       </nav>
     </div>
