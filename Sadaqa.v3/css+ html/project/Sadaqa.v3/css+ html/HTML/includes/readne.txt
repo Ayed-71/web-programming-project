@@ -1,0 +1,8 @@
+To make Stripe work, paste these 3 lines at the bottom of includes/config.php (get the real keys from our group chat):
+
+define('STRIPE_SECRET_KEY', 'sk_test_paste_key_from_group_chat_here');
+define('STRIPE_PUBLISHABLE_KEY', 'pk_test_51UlJRFPE3pDbP67vlDDlvGcKMYuumUs1z6Hi3jrcQlvx3PkiZIpmQR6FaHdSXW7FEUQQqkBGTjfEKtkvpQQEYFzc00Q6CXYX9v');
+define('STRIPE_WEBHOOK_SECRET', 'whsec_your_webhook_secret_here');
+
+Extract vendor.zip inside HTML/ so the vendor/ folder sits right next to checkout.php (HTML/vendor/autoload.php).
+After that, copy Sadaqa.v3 to htdocs, import database/sadaqa.sql in phpMyAdmin, and test with at least 2 SAR.

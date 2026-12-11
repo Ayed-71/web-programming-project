@@ -35,10 +35,11 @@ CREATE TABLE campaigns (
 
 -- One row per checkout
 CREATE TABLE donations (
-    id         INT AUTO_INCREMENT PRIMARY KEY,
-    user_id    INT NULL,
-    total      DECIMAL(12,2) NOT NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    id                INT AUTO_INCREMENT PRIMARY KEY,
+    user_id           INT NULL,
+    total             DECIMAL(12,2) NOT NULL,
+    stripe_session_id VARCHAR(255) NULL UNIQUE,
+    created_at        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
